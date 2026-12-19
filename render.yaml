@@ -9,3 +9,10 @@ services:
     branch: master
     autoDeploy: true
     healthCheckPath: /
+    envVars:
+      - key: CORS_ALLOWED_ORIGINS # web que usa el API, p. ej. https://mi-web.example
+        sync: false
+      - key: SUPABASE_URL # proyecto de Supabase de las cuentas; vacio = API abierto
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false

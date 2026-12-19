@@ -42,6 +42,13 @@ En `src/main/resources/application.properties`:
 - `wikitree.base-url`: dirección de la API.
 - `wikitree.app-id`: identificador que WikiTree pide a cada aplicación. Sin él limita mucho las peticiones.
 
+## Acceso desde una web
+
+Variables de entorno:
+
+- `CORS_ALLOWED_ORIGINS`: orígenes que pueden llamar al API desde el navegador, separados por comas. Por defecto solo `http://localhost:5173`.
+- `SUPABASE_URL` y `SUPABASE_ANON_KEY`: si se indican, `/api/**` solo responde a peticiones con `Authorization: Bearer <token de sesión>` de un usuario de ese proyecto de Supabase. Sin ellas el API queda abierto.
+
 ## Límites conocidos
 
 - WikiTree solo devuelve perfiles públicos. Las personas vivas no aparecen.
