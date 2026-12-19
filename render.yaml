@@ -1,0 +1,11 @@
+# Blueprint de Render: el API en el plan gratuito.
+# Se duerme sin uso y despierta con la primera peticion (~1 min con Java).
+services:
+  - type: web
+    name: genealogia-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: master
+    autoDeploy: true
+    healthCheckPath: /
