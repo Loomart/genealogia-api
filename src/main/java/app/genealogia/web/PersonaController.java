@@ -17,10 +17,15 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
 @RestController
 @RequestMapping("/api/personas")
 public class PersonaController {
+
+    /** Identificador de WikiTree: letras, cifras, . _ - y termina en -numero (p. ej. Clemens-1). */
+    private static final Pattern CLAVE_WIKITREE = Pattern.compile("^[A-Za-z0-9_.-]{1,80}-[0-9]{1,9}$");
+    private static final int MAX_TEXTO = 100;
 
     private final FuenteGenealogica fuente;
 
@@ -41,6 +46,14 @@ public class PersonaController {
         if (!StringUtils.hasText(nombre) && !StringUtils.hasText(apellido)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Indica al menos nombre o apellido");
         }
+        for (String texto : new String[] {nombre, apellido, lugar}) {
+            if (texto != null && texto.length() > MAX_TEXTO) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Texto demasiado largo");
+            }
+        }
+        if (nacimiento != null && nacimiento.length() > 20) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "nacimiento demasiado largo");
+        }
         if (limite < 1 || limite > 100) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "limite debe estar entre 1 y 100");
         }
@@ -56,6 +69,9 @@ public class PersonaController {
             @PathVariable String clave,
             @RequestParam(defaultValue = "3") int generaciones) {
 
+        if (!CLAVE_WIKITREE.matcher(clave).matches()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "clave no valida");
+        }
         if (generaciones < 1 || generaciones > 10) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "generaciones debe estar entre 1 y 10");
         }

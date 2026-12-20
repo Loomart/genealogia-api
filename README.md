@@ -47,7 +47,7 @@ En `src/main/resources/application.properties`:
 Variables de entorno:
 
 - `CORS_ALLOWED_ORIGINS`: orígenes que pueden llamar al API desde el navegador, separados por comas. Por defecto solo `http://localhost:5173`.
-- `SUPABASE_URL` y `SUPABASE_ANON_KEY`: si se indican, `/api/**` solo responde a peticiones con `Authorization: Bearer <token de sesión>` de un usuario de ese proyecto de Supabase. Sin ellas el API queda abierto.
+- `SUPABASE_URL` y `SUPABASE_ANON_KEY`: si se indican, `/api/**` solo responde a peticiones con `Authorization: Bearer <token de sesión>` de un usuario de ese proyecto de Supabase. Sin ellas el API responde 503 (falla cerrado). Para probar en local sin Supabase, `AUTH_DISABLED=true` lo abre; no lo uses en producción.
 
 ## Límites conocidos
 

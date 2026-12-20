@@ -14,7 +14,9 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Cliente de la API publica de WikiTree (https://github.com/wikitree/wikitree-api).
@@ -90,7 +92,20 @@ public class WikiTreeClient implements FuenteGenealogica {
         String cuerpo;
         try {
             cuerpo = restClient.get()
-                    .uri(uri -> uri.queryParams(parametros).build())
+                    .uri(uri -> {
+                        // Cada valor va como variable de plantilla: se codifica entero (& = + # ...)
+                        // y no puede colar parametros extra en la peticion a WikiTree.
+                        Map<String, Object> variables = new HashMap<>();
+                        int n = 0;
+                        for (Map.Entry<String, List<String>> par : parametros.entrySet()) {
+                            for (String valor : par.getValue()) {
+                                String variable = "v" + n++;
+                                uri.queryParam(par.getKey(), "{" + variable + "}");
+                                variables.put(variable, valor);
+                            }
+                        }
+                        return uri.build(variables);
+                    })
                     .retrieve()
                     .body(String.class);
         } catch (RestClientException e) {
